@@ -1,0 +1,75 @@
+
+[
+  {
+    "question": "What does 21 CFR 211.84(c)(2) require regarding component sampling?",
+    "relevant_chunk_ids": ["cfr_part_211_52_part_2"]
+  },
+  {
+    "question": "What are the responsibilities of the pharmaceutical quality control unit?",
+    "relevant_chunk_ids": ["cfr_part_211_21"]
+  },
+  {
+    "question": "What controls are required for computerized systems used in pharmaceutical manufacturing?",
+    "relevant_chunk_ids": ["cfr_part_211_44", "cfr_part_211_45"]
+  },
+  {
+    "question": "What is required when production and control records are reviewed?",
+    "relevant_chunk_ids": ["cfr_part_211_128"]
+  },
+  {
+    "question": "What does FDA require when an unexplained discrepancy or failure occurs?",
+    "relevant_chunk_ids": ["cfr_part_211_128", "cfr_part_211_129"]
+  },
+  {
+    "question": "What information should laboratory records contain?",
+    "relevant_chunk_ids": ["cfr_part_211_130", "cfr_part_211_131"]
+  },
+  {
+    "question": "What does data integrity mean according to FDA guidance?",
+    "relevant_chunk_ids": ["fda_data_integrity_28"]
+  },
+  {
+    "question": "What is metadata in the context of pharmaceutical data integrity?",
+    "relevant_chunk_ids": ["fda_data_integrity_29"]
+  },
+  {
+    "question": "What is an audit trail and what should it capture?",
+    "relevant_chunk_ids": ["fda_data_integrity_30", "fda_data_integrity_32"]
+  },
+  {
+    "question": "Who should review audit trails in a CGMP environment?",
+    "relevant_chunk_ids": ["fda_data_integrity_46"]
+  },
+  {
+    "question": "How frequently should audit trails be reviewed?",
+    "relevant_chunk_ids": ["fda_data_integrity_47"]
+  },
+  {
+    "question": "How should access to CGMP computerized systems be restricted?",
+    "relevant_chunk_ids": ["fda_data_integrity_42", "fda_data_integrity_43"]
+  },
+  {
+    "question": "When does electronic data become a CGMP record?",
+    "relevant_chunk_ids": ["fda_data_integrity_55", "fda_data_integrity_56"]
+  },
+  {
+    "question": "What is the role of senior management in the pharmaceutical quality system?",
+    "relevant_chunk_ids": ["ich_q10_42"]
+  },
+  {
+    "question": "What is the objective of technology transfer under ICH Q10?",
+    "relevant_chunk_ids": ["ich_q10_53"]
+  },
+  {
+    "question": "What is the purpose of a CAPA system under ICH Q10?",
+    "relevant_chunk_ids": ["ich_q10_60", "ich_q10_table_5_row_1"]
+  },
+  {
+    "question": "How should pharmaceutical companies manage proposed changes?",
+    "relevant_chunk_ids": ["ich_q10_62", "ich_q10_63"]
+  },
+  {
+    "question": "What is quality risk management under ICH Q10?",
+    "relevant_chunk_ids": ["ich_q10_37", "ich_q10_92"]
+  }
+]

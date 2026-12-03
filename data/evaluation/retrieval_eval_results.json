@@ -1,0 +1,1373 @@
+{
+    "Dense": {
+        "total_queries": 18,
+        "mrr": 0.625,
+        "recall": {
+            "1": 0.3888888888888889,
+            "3": 0.6111111111111112,
+            "5": 0.7222222222222222
+        },
+        "hit_rate": {
+            "1": 0.5,
+            "3": 0.7777777777777778,
+            "5": 0.8333333333333334
+        },
+        "per_query": [
+            {
+                "question": "What does 21 CFR 211.84(c)(2) require regarding component sampling?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_52_part_2"
+                ],
+                "retrieved_chunk_ids": [
+                    "cfr_part_211_4",
+                    "cfr_part_211_97",
+                    "cfr_part_211_52_part_2",
+                    "cfr_part_211_98",
+                    "cfr_part_211_22"
+                ],
+                "mrr": 0.3333333333333333,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What are the responsibilities of the pharmaceutical quality control unit?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_21"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_42",
+                    "cfr_part_211_21",
+                    "ich_q10_39",
+                    "ich_q10_41",
+                    "ich_q10_68"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What controls are required for computerized systems used in pharmaceutical manufacturing?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_44",
+                    "cfr_part_211_45"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_75",
+                    "ich_q10_54",
+                    "fda_data_integrity_41",
+                    "cfr_part_211_44",
+                    "ich_q10_58"
+                ],
+                "mrr": 0.25,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is required when production and control records are reviewed?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_128"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_26",
+                    "fda_data_integrity_46",
+                    "cfr_part_211_117",
+                    "cfr_part_211_123",
+                    "fda_data_integrity_24"
+                ],
+                "mrr": 0.0,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 0
+                }
+            },
+            {
+                "question": "What does FDA require when an unexplained discrepancy or failure occurs?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_128",
+                    "cfr_part_211_129"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_67",
+                    "fda_data_integrity_68",
+                    "fda_data_integrity_60",
+                    "fda_data_integrity_64",
+                    "fda_data_integrity_20"
+                ],
+                "mrr": 0.0,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 0
+                }
+            },
+            {
+                "question": "What information should laboratory records contain?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_130",
+                    "cfr_part_211_131"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_24",
+                    "cfr_part_211_133",
+                    "cfr_part_211_130",
+                    "cfr_part_211_126",
+                    "cfr_part_211_117"
+                ],
+                "mrr": 0.3333333333333333,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What does data integrity mean according to FDA guidance?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_28"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_67",
+                    "fda_data_integrity_23",
+                    "fda_data_integrity_28",
+                    "fda_data_integrity_22",
+                    "fda_data_integrity_64"
+                ],
+                "mrr": 0.3333333333333333,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is metadata in the context of pharmaceutical data integrity?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_29"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_29",
+                    "fda_data_integrity_23",
+                    "fda_data_integrity_64",
+                    "fda_data_integrity_34",
+                    "fda_data_integrity_20"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is an audit trail and what should it capture?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_32"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_31",
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_32",
+                    "fda_data_integrity_47"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "Who should review audit trails in a CGMP environment?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_46"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_32",
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_31"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How frequently should audit trails be reviewed?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_47"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_31",
+                    "fda_data_integrity_32"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How should access to CGMP computerized systems be restricted?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_42",
+                    "fda_data_integrity_43"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_42",
+                    "fda_data_integrity_38",
+                    "fda_data_integrity_37",
+                    "fda_data_integrity_65",
+                    "fda_data_integrity_43"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "When does electronic data become a CGMP record?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_56"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_57",
+                    "fda_data_integrity_56",
+                    "fda_data_integrity_49",
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_37"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.5,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the role of senior management in the pharmaceutical quality system?",
+                "relevant_chunk_ids": [
+                    "ich_q10_42"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_42",
+                    "ich_q10_47",
+                    "ich_q10_41",
+                    "ich_q10_84",
+                    "ich_q10_70"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the objective of technology transfer under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_53"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_53",
+                    "ich_q10_26_part_2",
+                    "ich_q10_80",
+                    "ich_q10_27",
+                    "ich_q10_31"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the purpose of a CAPA system under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_60",
+                    "ich_q10_table_5_row_1"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_50",
+                    "ich_q10_26_part_2",
+                    "ich_q10_table_1_row_0",
+                    "ich_q10_table_0_row_1",
+                    "ich_q10_27"
+                ],
+                "mrr": 0.0,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 0
+                }
+            },
+            {
+                "question": "How should pharmaceutical companies manage proposed changes?",
+                "relevant_chunk_ids": [
+                    "ich_q10_62",
+                    "ich_q10_63"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_63",
+                    "ich_q10_table_6_row_1",
+                    "ich_q10_73",
+                    "ich_q10_52",
+                    "fda_data_integrity_20"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is quality risk management under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_37",
+                    "ich_q10_92"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_37",
+                    "ich_q10_35",
+                    "ich_q10_26_part_1",
+                    "fda_data_integrity_21",
+                    "ich_q10_34"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            }
+        ]
+    },
+    "BM25": {
+        "total_queries": 18,
+        "mrr": 0.7222222222222222,
+        "recall": {
+            "1": 0.4722222222222222,
+            "3": 0.6666666666666666,
+            "5": 0.8055555555555556
+        },
+        "hit_rate": {
+            "1": 0.6111111111111112,
+            "3": 0.7777777777777778,
+            "5": 0.8888888888888888
+        },
+        "per_query": [
+            {
+                "question": "What does 21 CFR 211.84(c)(2) require regarding component sampling?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_52_part_2"
+                ],
+                "retrieved_chunk_ids": [
+                    "cfr_part_211_99",
+                    "cfr_part_211_98",
+                    "cfr_part_211_132",
+                    "cfr_part_211_52_part_2",
+                    "cfr_part_211_121"
+                ],
+                "mrr": 0.25,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What are the responsibilities of the pharmaceutical quality control unit?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_21"
+                ],
+                "retrieved_chunk_ids": [
+                    "cfr_part_211_21",
+                    "ich_q10_42",
+                    "ich_q10_48",
+                    "ich_q10_39",
+                    "ich_q10_40"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What controls are required for computerized systems used in pharmaceutical manufacturing?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_44",
+                    "cfr_part_211_45"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_35",
+                    "fda_data_integrity_52",
+                    "fda_data_integrity_42",
+                    "fda_data_integrity_53",
+                    "fda_data_integrity_43"
+                ],
+                "mrr": 0.0,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 0
+                }
+            },
+            {
+                "question": "What is required when production and control records are reviewed?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_128"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_26",
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_53",
+                    "cfr_part_211_128",
+                    "cfr_part_211_64"
+                ],
+                "mrr": 0.25,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What does FDA require when an unexplained discrepancy or failure occurs?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_128",
+                    "cfr_part_211_129"
+                ],
+                "retrieved_chunk_ids": [
+                    "cfr_part_211_128",
+                    "cfr_part_211_129",
+                    "fda_data_integrity_57",
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_30"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What information should laboratory records contain?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_130",
+                    "cfr_part_211_131"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_29",
+                    "fda_data_integrity_52",
+                    "fda_data_integrity_35",
+                    "cfr_part_211_135",
+                    "fda_data_integrity_57"
+                ],
+                "mrr": 0.0,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 0
+                }
+            },
+            {
+                "question": "What does data integrity mean according to FDA guidance?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_28"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_28",
+                    "fda_data_integrity_18",
+                    "fda_data_integrity_67",
+                    "fda_data_integrity_35",
+                    "fda_data_integrity_30"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is metadata in the context of pharmaceutical data integrity?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_29"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_29",
+                    "fda_data_integrity_28",
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_34",
+                    "fda_data_integrity_35"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is an audit trail and what should it capture?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_32"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_31",
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_29"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "Who should review audit trails in a CGMP environment?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_46"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_29",
+                    "fda_data_integrity_32"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How frequently should audit trails be reviewed?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_47"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_48",
+                    "fda_data_integrity_32"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How should access to CGMP computerized systems be restricted?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_42",
+                    "fda_data_integrity_43"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_42",
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_66",
+                    "fda_data_integrity_32",
+                    "fda_data_integrity_55"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "When does electronic data become a CGMP record?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_56"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_57",
+                    "fda_data_integrity_56",
+                    "fda_data_integrity_38",
+                    "fda_data_integrity_37"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the role of senior management in the pharmaceutical quality system?",
+                "relevant_chunk_ids": [
+                    "ich_q10_42"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_47",
+                    "ich_q10_42",
+                    "ich_q10_70",
+                    "ich_q10_43",
+                    "ich_q10_39"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the objective of technology transfer under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_53"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_53",
+                    "ich_q10_table_6_row_1",
+                    "ich_q10_table_7_row_1",
+                    "ich_q10_table_5_row_1",
+                    "ich_q10_78"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the purpose of a CAPA system under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_60",
+                    "ich_q10_table_5_row_1"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_62",
+                    "ich_q10_table_5_row_1",
+                    "ich_q10_71",
+                    "ich_q10_68",
+                    "ich_q10_60"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.5,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How should pharmaceutical companies manage proposed changes?",
+                "relevant_chunk_ids": [
+                    "ich_q10_62",
+                    "ich_q10_63"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_63",
+                    "ich_q10_67",
+                    "ich_q10_57",
+                    "ich_q10_55",
+                    "fda_data_integrity_42"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is quality risk management under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_37",
+                    "ich_q10_92"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_35",
+                    "ich_q10_37",
+                    "ich_q10_92",
+                    "ich_q10_table_8_row_2",
+                    "ich_q10_table_8_row_4"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            }
+        ]
+    },
+    "Hybrid": {
+        "total_queries": 18,
+        "mrr": 0.7638888888888888,
+        "recall": {
+            "1": 0.5,
+            "3": 0.6944444444444444,
+            "5": 0.8055555555555556
+        },
+        "hit_rate": {
+            "1": 0.6666666666666666,
+            "3": 0.8333333333333334,
+            "5": 0.8888888888888888
+        },
+        "per_query": [
+            {
+                "question": "What does 21 CFR 211.84(c)(2) require regarding component sampling?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_52_part_2"
+                ],
+                "retrieved_chunk_ids": [
+                    "cfr_part_211_52_part_2",
+                    "cfr_part_211_52_part_3",
+                    "cfr_part_211_52_part_1",
+                    "cfr_part_211_98",
+                    "cfr_part_211_99"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What are the responsibilities of the pharmaceutical quality control unit?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_21"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_42",
+                    "cfr_part_211_21",
+                    "ich_q10_39",
+                    "ich_q10_48",
+                    "ich_q10_40"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What controls are required for computerized systems used in pharmaceutical manufacturing?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_44",
+                    "cfr_part_211_45"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_54",
+                    "ich_q10_75",
+                    "fda_data_integrity_35",
+                    "fda_data_integrity_52",
+                    "fda_data_integrity_41"
+                ],
+                "mrr": 0.0,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 0
+                }
+            },
+            {
+                "question": "What is required when production and control records are reviewed?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_128"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_26",
+                    "fda_data_integrity_46",
+                    "cfr_part_211_123",
+                    "cfr_part_211_128",
+                    "cfr_part_211_126"
+                ],
+                "mrr": 0.25,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What does FDA require when an unexplained discrepancy or failure occurs?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_128",
+                    "cfr_part_211_129"
+                ],
+                "retrieved_chunk_ids": [
+                    "cfr_part_211_129",
+                    "cfr_part_211_128",
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_67",
+                    "fda_data_integrity_57"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What information should laboratory records contain?",
+                "relevant_chunk_ids": [
+                    "cfr_part_211_130",
+                    "cfr_part_211_131"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_24",
+                    "fda_data_integrity_52",
+                    "fda_data_integrity_57",
+                    "fda_data_integrity_51",
+                    "fda_data_integrity_62"
+                ],
+                "mrr": 0.0,
+                "recall": {
+                    "1": 0.0,
+                    "3": 0.0,
+                    "5": 0.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 0,
+                    "5": 0
+                }
+            },
+            {
+                "question": "What does data integrity mean according to FDA guidance?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_28"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_67",
+                    "fda_data_integrity_28",
+                    "fda_data_integrity_18",
+                    "fda_data_integrity_20",
+                    "fda_data_integrity_34"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is metadata in the context of pharmaceutical data integrity?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_29"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_29",
+                    "fda_data_integrity_28",
+                    "fda_data_integrity_34",
+                    "fda_data_integrity_23",
+                    "fda_data_integrity_20"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is an audit trail and what should it capture?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_32"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_31",
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_48"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "Who should review audit trails in a CGMP environment?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_46"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_32",
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_30"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How frequently should audit trails be reviewed?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_47"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_47",
+                    "fda_data_integrity_46",
+                    "fda_data_integrity_32",
+                    "fda_data_integrity_30",
+                    "fda_data_integrity_48"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How should access to CGMP computerized systems be restricted?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_42",
+                    "fda_data_integrity_43"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_42",
+                    "fda_data_integrity_38",
+                    "fda_data_integrity_32",
+                    "fda_data_integrity_43",
+                    "fda_data_integrity_65"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "When does electronic data become a CGMP record?",
+                "relevant_chunk_ids": [
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_56"
+                ],
+                "retrieved_chunk_ids": [
+                    "fda_data_integrity_57",
+                    "fda_data_integrity_55",
+                    "fda_data_integrity_56",
+                    "fda_data_integrity_37",
+                    "fda_data_integrity_66"
+                ],
+                "mrr": 0.5,
+                "recall": {
+                    "1": 0.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 0,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the role of senior management in the pharmaceutical quality system?",
+                "relevant_chunk_ids": [
+                    "ich_q10_42"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_42",
+                    "ich_q10_47",
+                    "ich_q10_70",
+                    "ich_q10_39",
+                    "ich_q10_43"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the objective of technology transfer under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_53"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_53",
+                    "ich_q10_table_6_row_1",
+                    "ich_q10_27",
+                    "ich_q10_table_4_row_1",
+                    "ich_q10_table_7_row_1"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 1.0,
+                    "3": 1.0,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is the purpose of a CAPA system under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_60",
+                    "ich_q10_table_5_row_1"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_table_5_row_1",
+                    "ich_q10_71",
+                    "ich_q10_26_part_1",
+                    "ich_q10_60",
+                    "ich_q10_29"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 1.0
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "How should pharmaceutical companies manage proposed changes?",
+                "relevant_chunk_ids": [
+                    "ich_q10_62",
+                    "ich_q10_63"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_63",
+                    "ich_q10_table_6_row_1",
+                    "ich_q10_67",
+                    "ich_q10_69",
+                    "fda_data_integrity_20"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            },
+            {
+                "question": "What is quality risk management under ICH Q10?",
+                "relevant_chunk_ids": [
+                    "ich_q10_37",
+                    "ich_q10_92"
+                ],
+                "retrieved_chunk_ids": [
+                    "ich_q10_37",
+                    "ich_q10_35",
+                    "ich_q10_table_8_row_2",
+                    "ich_q10_table_8_row_3",
+                    "ich_q10_26_part_1"
+                ],
+                "mrr": 1.0,
+                "recall": {
+                    "1": 0.5,
+                    "3": 0.5,
+                    "5": 0.5
+                },
+                "hit_rate": {
+                    "1": 1,
+                    "3": 1,
+                    "5": 1
+                }
+            }
+        ]
+    }
+}
