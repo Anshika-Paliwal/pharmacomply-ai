@@ -1,15 +1,16 @@
 
 import json
 import re
-import requests
+
+from src.generation.llm_client import (
+    OllamaClient,
+    create_llm_client,
+)
 
 
 # ---------------------------------------------------------
 # CONFIGURATION
 # ---------------------------------------------------------
-
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3.2:latest"
 
 VALID_VERDICTS = {
     "SUPPORTED",
@@ -17,6 +18,9 @@ VALID_VERDICTS = {
     "CONTRADICTED",
     "INSUFFICIENT_EVIDENCE",
 }
+
+# Maximum number of claims evaluated in one LLM request.
+MAX_CLAIMS_PER_BATCH = 5
 
 
 # ---------------------------------------------------------
@@ -53,15 +57,12 @@ def extract_claims(answer):
         if cleaned.lower() in ignored_headings:
             continue
 
-        # Ignore standalone Markdown headings.
         if cleaned.startswith("#"):
             continue
 
-        # Ignore source-list entries.
         if re.match(r"^\[S\d+\]\s*[-:]", cleaned):
             continue
 
-        # Remove common bullet and numbering prefixes.
         cleaned = re.sub(r"^[-*•]\s*", "", cleaned)
         cleaned = re.sub(r"^\d+[.)]\s*", "", cleaned)
 
@@ -70,8 +71,6 @@ def extract_claims(answer):
 
     text = " ".join(content_lines)
 
-    # Split at sentence boundaries without splitting decimal
-    # regulatory references such as 211.84(c)(2).
     sentences = re.split(
         r"(?<=[.!?])\s+(?=[A-Z0-9])",
         text
@@ -82,7 +81,6 @@ def extract_claims(answer):
     for sentence in sentences:
         sentence = sentence.strip()
 
-        # Remove sentences that contain only citation labels.
         without_citations = re.sub(
             r"\[S\d+\]",
             "",
@@ -154,7 +152,7 @@ def build_evidence(claim, retrieved_results):
 
 
 # ---------------------------------------------------------
-# 3. BUILD THE VERIFICATION PROMPT
+# 3. BUILD A SINGLE-CLAIM VERIFICATION PROMPT
 # ---------------------------------------------------------
 
 def build_verification_prompt(claim, evidence):
@@ -215,15 +213,112 @@ INSUFFICIENT_EVIDENCE.
 
 
 # ---------------------------------------------------------
-# 4. LOCAL OLLAMA CLAIM VERIFIER
+# 4. BUILD A BATCH VERIFICATION PROMPT
 # ---------------------------------------------------------
 
-def ollama_claim_verifier(claim, evidence):
+def build_batch_verification_prompt(batch):
     """
-    Verify one claim using the local Ollama model.
+    Build one prompt containing multiple claims and their
+    corresponding evidence.
+    """
 
-    This function is deliberately separate so tests can
-    replace it with a mock verifier.
+    claim_sections = []
+
+    for item in batch:
+        evidence_sections = []
+
+        for index, evidence in enumerate(
+            item["evidence"],
+            start=1
+        ):
+            evidence_sections.append(
+                f"""
+[EVIDENCE {index}]
+Document: {evidence["document_name"]}
+Chunk ID: {evidence["chunk_id"]}
+Pages: {evidence["page_numbers"]}
+Text:
+{evidence["text"]}
+"""
+            )
+
+        formatted_evidence = "\n".join(evidence_sections)
+
+        claim_sections.append(
+            f"""
+==================================================
+CLAIM INDEX: {item["claim_index"]}
+==================================================
+
+CLAIM:
+{item["claim"]}
+
+EVIDENCE:
+{formatted_evidence}
+"""
+        )
+
+    formatted_claims = "\n".join(claim_sections)
+
+    return f"""
+You are a strict evidence verification evaluator
+for pharmaceutical regulatory documents.
+
+Evaluate every factual claim independently using
+only the evidence supplied for that claim.
+
+CLAIMS AND EVIDENCE:
+{formatted_claims}
+
+RULES:
+1. Evaluate every claim separately.
+2. Use only the evidence supplied for that claim.
+3. Never use outside knowledge.
+4. Do not assume missing regulatory requirements.
+5. Preserve regulatory meaning and conditions.
+6. SUPPORTED means the evidence sufficiently
+   supports the factual meaning of the claim.
+7. NOT_SUPPORTED means the evidence does not
+   establish the claim.
+8. CONTRADICTED means the evidence directly
+   conflicts with the claim.
+9. INSUFFICIENT_EVIDENCE means the evidence is
+   missing, irrelevant, or too incomplete to judge.
+10. Do not combine claims or reuse evidence from
+    another claim.
+11. Return exactly one result for every claim index.
+12. Do not omit any claim.
+
+Return ONLY valid JSON in this structure:
+
+{{
+    "results": [
+        {{
+            "claim_index": 1,
+            "verdict": "SUPPORTED",
+            "reason": "Brief explanation based on the evidence."
+        }}
+    ]
+}}
+
+The verdict must be exactly one of:
+SUPPORTED, NOT_SUPPORTED, CONTRADICTED,
+INSUFFICIENT_EVIDENCE.
+
+The claim_index must match the index supplied above.
+"""
+
+
+# ---------------------------------------------------------
+# 5. PROVIDER-INDEPENDENT SINGLE-CLAIM VERIFIER
+# ---------------------------------------------------------
+
+def llm_claim_verifier(claim, evidence, client):
+    """
+    Verify one claim using the configured LLM provider.
+
+    Supports both Ollama and Groq through the shared
+    LLM client interface.
     """
 
     if not evidence:
@@ -234,30 +329,18 @@ def ollama_claim_verifier(claim, evidence):
 
     prompt = build_verification_prompt(claim, evidence)
 
-    response = requests.post(
-        OLLAMA_URL,
-        json={
-            "model": MODEL_NAME,
-            "prompt": prompt,
-            "stream": False,
-            "format": "json",
-            "options": {
-                "temperature": 0,
-            },
-        },
-        timeout=180,
+    generation_result = client.generate(
+        prompt,
+        response_format={"type": "json_object"},
     )
 
-    response.raise_for_status()
-
-    response_data = response.json()
-    raw_output = response_data.get("response", "")
+    raw_output = generation_result.get("answer", "")
 
     try:
         result = json.loads(raw_output)
     except json.JSONDecodeError as exc:
         raise ValueError(
-            f"Ollama returned invalid JSON: {raw_output}"
+            f"LLM returned invalid JSON: {raw_output}"
         ) from exc
 
     verdict = str(
@@ -276,22 +359,138 @@ def ollama_claim_verifier(claim, evidence):
 
 
 # ---------------------------------------------------------
-# 5. EVALUATE ANSWER FAITHFULNESS
+# 6. PROVIDER-INDEPENDENT BATCH VERIFIER
+# ---------------------------------------------------------
+
+def llm_batch_claim_verifier(batch, client):
+    """
+    Verify multiple claims using one LLM request.
+
+    Returns a dictionary keyed by claim_index.
+    """
+
+    if not batch:
+        return {}
+
+    prompt = build_batch_verification_prompt(batch)
+
+    generation_result = client.generate(
+        prompt,
+        response_format={"type": "json_object"},
+    )
+
+    raw_output = generation_result.get("answer", "")
+
+    try:
+        result = json.loads(raw_output)
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"LLM returned invalid batch JSON: {raw_output}"
+        ) from exc
+
+    if not isinstance(result, dict):
+        raise ValueError(
+            "Batch verifier returned an invalid response structure."
+        )
+
+    results = result.get("results")
+
+    if not isinstance(results, list):
+        raise ValueError(
+            "Batch verifier response must contain a results list."
+        )
+
+    batch_results = {}
+
+    valid_indices = {
+        item["claim_index"]
+        for item in batch
+    }
+
+    for item in results:
+        if not isinstance(item, dict):
+            continue
+
+        try:
+            claim_index = int(item.get("claim_index"))
+        except (TypeError, ValueError):
+            continue
+
+        if claim_index not in valid_indices:
+            continue
+
+        if claim_index in batch_results:
+            continue
+
+        verdict = str(
+            item.get("verdict", "")
+        ).strip().upper()
+
+        if verdict not in VALID_VERDICTS:
+            continue
+
+        batch_results[claim_index] = {
+            "verdict": verdict,
+            "reason": str(
+                item.get("reason", "")
+            ).strip(),
+        }
+
+    return batch_results
+
+
+def ollama_claim_verifier(claim, evidence):
+    """
+    Backward-compatible Ollama-only verifier.
+    """
+
+    return llm_claim_verifier(
+        claim=claim,
+        evidence=evidence,
+        client=OllamaClient(),
+    )
+
+
+# ---------------------------------------------------------
+# 7. BUILD A STANDARD CLAIM RESULT
+# ---------------------------------------------------------
+
+def _build_claim_result(
+    claim,
+    evidence,
+    verdict,
+    reason,
+):
+    return {
+        "claim": claim,
+        "verdict": verdict,
+        "reason": reason,
+        "evidence_count": len(evidence),
+        "evidence_chunk_ids": [
+            item["chunk_id"]
+            for item in evidence
+        ],
+    }
+
+
+# ---------------------------------------------------------
+# 8. EVALUATE ANSWER FAITHFULNESS
 # ---------------------------------------------------------
 
 def evaluate_faithfulness(
     answer,
     retrieved_results,
     verifier=None,
+    client=None,
 ):
     """
     Evaluate factual claims against retrieved evidence.
 
-    verifier:
-        Optional callable accepting (claim, evidence).
+    When a custom verifier is provided, retain the original
+    one-claim-at-a-time behavior.
 
-    If no verifier is supplied, the local Ollama verifier
-    is used.
+    Otherwise, evaluate claims in batches using the
+    configured LLM provider.
     """
 
     if not answer or not answer.strip():
@@ -301,9 +500,6 @@ def evaluate_faithfulness(
             "claims": [],
             "faithfulness_score": None,
         }
-
-    if verifier is None:
-        verifier = ollama_claim_verifier
 
     claims = extract_claims(answer)
 
@@ -315,48 +511,161 @@ def evaluate_faithfulness(
             "faithfulness_score": None,
         }
 
+    retrieved_results = retrieved_results or []
+
     claim_results = []
 
-    for claim in claims:
-        evidence = build_evidence(
-            claim,
-            retrieved_results or [],
-        )
+    # -----------------------------------------------------
+    # CUSTOM VERIFIER: PRESERVE EXISTING TEST/CALLER BEHAVIOR
+    # -----------------------------------------------------
 
-        try:
-            verification = verifier(claim, evidence)
+    if verifier is not None:
 
-            verdict = str(
-                verification.get("verdict", "")
-            ).strip().upper()
+        for claim in claims:
+            evidence = build_evidence(
+                claim,
+                retrieved_results,
+            )
 
-            if verdict not in VALID_VERDICTS:
-                raise ValueError(
-                    f"Invalid verdict: {verdict}"
+            try:
+                verification = verifier(claim, evidence)
+
+                verdict = str(
+                    verification.get("verdict", "")
+                ).strip().upper()
+
+                if verdict not in VALID_VERDICTS:
+                    raise ValueError(
+                        f"Invalid verdict: {verdict}"
+                    )
+
+                claim_results.append(
+                    _build_claim_result(
+                        claim=claim,
+                        evidence=evidence,
+                        verdict=verdict,
+                        reason=verification.get("reason", ""),
+                    )
                 )
 
-            claim_results.append({
+            except Exception as exc:
+                claim_results.append(
+                    _build_claim_result(
+                        claim=claim,
+                        evidence=evidence,
+                        verdict="EVALUATION_ERROR",
+                        reason=str(exc),
+                    )
+                )
+
+    # -----------------------------------------------------
+    # DEFAULT LLM VERIFIER: BATCH PROCESSING
+    # -----------------------------------------------------
+
+    else:
+
+        if client is None:
+            client = create_llm_client()
+
+        prepared_claims = []
+
+        for claim_index, claim in enumerate(claims, start=1):
+            evidence = build_evidence(
+                claim,
+                retrieved_results,
+            )
+
+            # No API request is needed when there is no evidence.
+            if not evidence:
+                claim_results.append(
+                    _build_claim_result(
+                        claim=claim,
+                        evidence=evidence,
+                        verdict="INSUFFICIENT_EVIDENCE",
+                        reason="No usable evidence was provided.",
+                    )
+                )
+                continue
+
+            prepared_claims.append({
+                "claim_index": claim_index,
                 "claim": claim,
-                "verdict": verdict,
-                "reason": verification.get("reason", ""),
-                "evidence_count": len(evidence),
-                "evidence_chunk_ids": [
-                    item["chunk_id"]
-                    for item in evidence
-                ],
+                "evidence": evidence,
             })
 
-        except Exception as exc:
-            claim_results.append({
-                "claim": claim,
-                "verdict": "EVALUATION_ERROR",
-                "reason": str(exc),
-                "evidence_count": len(evidence),
-                "evidence_chunk_ids": [
-                    item["chunk_id"]
-                    for item in evidence
-                ],
-            })
+        # Split claims into manageable batches.
+        for start in range(
+            0,
+            len(prepared_claims),
+            MAX_CLAIMS_PER_BATCH,
+        ):
+            batch = prepared_claims[
+                start:start + MAX_CLAIMS_PER_BATCH
+            ]
+
+            try:
+                batch_results = llm_batch_claim_verifier(
+                    batch=batch,
+                    client=client,
+                )
+
+                for item in batch:
+                    claim_index = item["claim_index"]
+
+                    verification = batch_results.get(
+                        claim_index
+                    )
+
+                    if verification is None:
+                        claim_results.append(
+                            _build_claim_result(
+                                claim=item["claim"],
+                                evidence=item["evidence"],
+                                verdict="EVALUATION_ERROR",
+                                reason=(
+                                    "Batch response did not contain "
+                                    "a valid result for this claim."
+                                ),
+                            )
+                        )
+                        continue
+
+                    claim_results.append(
+                        _build_claim_result(
+                            claim=item["claim"],
+                            evidence=item["evidence"],
+                            verdict=verification["verdict"],
+                            reason=verification["reason"],
+                        )
+                    )
+
+            except Exception as exc:
+                # A failed batch marks its claims as errors.
+                # We do not fall back to individual API calls,
+                # as that could trigger further rate-limit errors.
+                for item in batch:
+                    claim_results.append(
+                        _build_claim_result(
+                            claim=item["claim"],
+                            evidence=item["evidence"],
+                            verdict="EVALUATION_ERROR",
+                            reason=str(exc),
+                        )
+                    )
+
+    # Restore the original answer order.
+    claim_order = {
+        claim: index
+        for index, claim in enumerate(claims)
+    }
+
+    claim_results.sort(
+        key=lambda item: claim_order[item["claim"]]
+    )
+
+    # -----------------------------------------------------
+    # CALCULATE METRICS
+    # -----------------------------------------------------
 
     supported = sum(
         item["verdict"] == "SUPPORTED"

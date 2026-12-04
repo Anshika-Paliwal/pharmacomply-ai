@@ -1,8 +1,15 @@
 
+import pytest
+
+import json
+
+from unittest.mock import Mock
+
 from src.evaluation.faithfulness_evaluator import (
     extract_claims,
     build_evidence,
     evaluate_faithfulness,
+    llm_batch_claim_verifier,
 )
 
 
@@ -194,3 +201,277 @@ def test_no_factual_claims():
     assert result["reason"] == "No factual claims could be extracted."
     assert result["claims"] == []
     assert result["faithfulness_score"] is None
+
+
+# ---------------------------------------------------------
+# BATCH VERIFIER TESTS
+# ---------------------------------------------------------
+
+def test_batch_verifier_returns_individual_claim_results():
+
+    batch = [
+        {
+            "claim_index": 1,
+            "claim": "The manufacturer must establish procedures.",
+            "evidence": [
+                {
+                    "document_name": "CFR",
+                    "chunk_id": "chunk_1",
+                    "page_numbers": [10],
+                    "text": "Written procedures must be established.",
+                }
+            ],
+        },
+        {
+            "claim_index": 2,
+            "claim": "Each container must be identified.",
+            "evidence": [
+                {
+                    "document_name": "CFR",
+                    "chunk_id": "chunk_2",
+                    "page_numbers": [11],
+                    "text": "Each container must be identified.",
+                }
+            ],
+        },
+    ]
+
+    client = Mock()
+
+    client.generate.return_value = {
+        "answer": """
+        {
+            "results": [
+                {
+                    "claim_index": 1,
+                    "verdict": "SUPPORTED",
+                    "reason": "Evidence supports the claim."
+                },
+                {
+                    "claim_index": 2,
+                    "verdict": "NOT_SUPPORTED",
+                    "reason": "Evidence does not establish the claim."
+                }
+            ]
+        }
+        """
+    }
+
+    results = llm_batch_claim_verifier(
+        batch=batch,
+        client=client,
+    )
+
+    assert len(results) == 2
+
+    assert results[1]["verdict"] == "SUPPORTED"
+    assert results[2]["verdict"] == "NOT_SUPPORTED"
+
+    client.generate.assert_called_once()
+
+
+def test_batch_verifier_ignores_missing_and_invalid_results():
+
+    batch = [
+        {
+            "claim_index": 1,
+            "claim": "Claim one.",
+            "evidence": [],
+        },
+        {
+            "claim_index": 2,
+            "claim": "Claim two.",
+            "evidence": [],
+        },
+    ]
+
+    client = Mock()
+
+    client.generate.return_value = {
+        "answer": """
+        {
+            "results": [
+                {
+                    "claim_index": 1,
+                    "verdict": "INVALID_VERDICT",
+                    "reason": "Invalid verdict."
+                },
+                {
+                    "claim_index": 999,
+                    "verdict": "SUPPORTED",
+                    "reason": "Unknown claim."
+                }
+            ]
+        }
+        """
+    }
+
+    results = llm_batch_claim_verifier(
+        batch=batch,
+        client=client,
+    )
+
+    assert results == {}
+
+
+def test_batch_verifier_rejects_invalid_json():
+
+    batch = [
+        {
+            "claim_index": 1,
+            "claim": "Claim one.",
+            "evidence": [],
+        }
+    ]
+
+    client = Mock()
+
+    client.generate.return_value = {
+        "answer": "This is not valid JSON"
+    }
+
+    with pytest.raises(ValueError, match="invalid batch JSON"):
+
+        llm_batch_claim_verifier(
+            batch=batch,
+            client=client,
+        )
+
+
+def test_batch_verifier_rejects_missing_results_list():
+
+    batch = [
+        {
+            "claim_index": 1,
+            "claim": "Claim one.",
+            "evidence": [],
+        }
+    ]
+
+    client = Mock()
+
+    client.generate.return_value = {
+        "answer": '{"message": "No results returned"}'
+    }
+
+    with pytest.raises(ValueError, match="results list"):
+
+        llm_batch_claim_verifier(
+            batch=batch,
+            client=client,
+        )
+
+
+def test_batch_verifier_empty_batch():
+
+    client = Mock()
+
+    results = llm_batch_claim_verifier(
+        batch=[],
+        client=client,
+    )
+
+    assert results == {}
+
+    client.generate.assert_not_called()
+
+
+def test_evaluation_uses_batches_of_five():
+
+    answer = "\n".join([
+        "The manufacturer must establish written procedures [S1].",
+        "Each container must be identified [S1].",
+        "Components must be sampled according to procedures [S1].",
+        "Quality control records must be reviewed [S1].",
+        "Deviations must be investigated promptly [S1].",
+        "Production records must be maintained [S1].",
+        "Equipment must be cleaned appropriately [S1].",
+    ])
+
+    results = [
+        {
+            "chunk_id": "chunk_1",
+            "document_name": "CFR",
+            "page_numbers": [10],
+            "text": "Relevant regulatory evidence.",
+        }
+    ]
+
+    client = Mock()
+
+    client.generate.side_effect = [
+        {
+            "answer": json.dumps({
+                "results": [
+                    {
+                        "claim_index": index,
+                        "verdict": "SUPPORTED",
+                        "reason": "Supported by evidence.",
+                    }
+                    for index in range(1, 6)
+                ]
+            })
+        },
+        {
+            "answer": json.dumps({
+                "results": [
+                    {
+                        "claim_index": index,
+                        "verdict": "SUPPORTED",
+                        "reason": "Supported by evidence.",
+                    }
+                    for index in range(6, 8)
+                ]
+            })
+        },
+    ]
+
+    evaluation = evaluate_faithfulness(
+        answer,
+        results,
+        client=client,
+    )
+
+    assert evaluation["status"] == "completed"
+    assert evaluation["total_claims"] == 7
+    assert evaluation["supported_claims"] == 7
+    assert evaluation["faithfulness_score"] == 1.0
+
+    # Seven claims should require only two LLM requests.
+    assert client.generate.call_count == 2
+
+
+def test_failed_batch_does_not_trigger_individual_requests():
+
+    answer = """
+    The manufacturer must establish written procedures [S1].
+
+    Each container must be identified [S1].
+    """
+
+    results = [
+        {
+            "chunk_id": "chunk_1",
+            "document_name": "CFR",
+            "page_numbers": [10],
+            "text": "Relevant regulatory evidence.",
+        }
+    ]
+
+    client = Mock()
+
+    client.generate.side_effect = RuntimeError(
+        "Simulated API rate limit."
+    )
+
+    evaluation = evaluate_faithfulness(
+        answer,
+        results,
+        client=client,
+    )
+
+    assert evaluation["status"] == "completed_with_errors"
+    assert evaluation["evaluation_errors"] == 2
+
+    # The failed batch must not cause individual retries.
+    assert client.generate.call_count == 1

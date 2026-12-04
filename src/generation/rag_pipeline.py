@@ -9,6 +9,7 @@ from src.evaluation.faithfulness_evaluator import (
     evaluate_faithfulness,
 )
 
+from src.generation.llm_client import create_llm_client
 
 # ---------------------------------------------------------
 # CONFIGURATION
@@ -124,6 +125,11 @@ def answer_question(
     print("[4/5] Generating answer...")
     print("[5/5] Validating source citations...")
 
+    # Create one client and reuse it for both generation
+    # and optional faithfulness evaluation.
+    if client is None and reranked_results:
+        client = create_llm_client()
+
     result = generate_answer(
         query=query,
         retrieved_results=reranked_results,
@@ -148,6 +154,7 @@ def answer_question(
                 answer=result.get("answer", ""),
                 retrieved_results=reranked_results,
                 verifier=faithfulness_verifier,
+                client=client,
             )
 
             result["faithfulness_evaluation"] = evaluation

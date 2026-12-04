@@ -1,7 +1,7 @@
 
 import re
 
-from src.generation.llm_client import OllamaClient
+from src.generation.llm_client import create_llm_client
 from src.generation.prompt_builder import build_prompt
 
 
@@ -233,7 +233,7 @@ def generate_answer(query, retrieved_results, client=None):
     )
 
     if client is None:
-        client = OllamaClient()
+        client = create_llm_client()
 
     # -------------------------------------------------
     # 3. FIRST GENERATION ATTEMPT
