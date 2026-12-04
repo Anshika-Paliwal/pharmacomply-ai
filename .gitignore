@@ -74,6 +74,14 @@ logs/
 
 artifacts/
 *.index
+
+# Deployment runtime artifacts (required by the hosted application)
+!artifacts/
+!artifacts/embeddings/
+!artifacts/embeddings/records.jsonl
+!artifacts/vector_index/
+!artifacts/vector_index/pharma_compliance.index
+
 *.npy
 
 # ============================================================

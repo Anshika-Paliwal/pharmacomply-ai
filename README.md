@@ -184,6 +184,13 @@ Claims classified as insufficient evidence or evaluation errors are excluded fro
 
 ---
 
+### Source attribution
+
+The ICH Q10 material is sourced from the International Council for Harmonisation (ICH).
+ICH copyright is acknowledged. The extracted and chunked content has been adapted
+for this project's retrieval pipeline. This project is independent and is not
+endorsed or sponsored by ICH.
+
 ## Project Structure
 
 ```text
@@ -192,6 +199,7 @@ pharmacomply-ai/
 ├── app.py
 ├── README.md
 ├── requirements.txt
+├── requirements-local.txt
 ├── requirements-dev.txt
 ├── .gitignore
 │
@@ -278,11 +286,11 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ### 3. Install Dependencies
 
-For application dependencies:
+Install the full application and document-ingestion dependencies:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-local.txt
 ```
 
 For development and testing dependencies:
